@@ -136,8 +136,9 @@ public class Q2 {
                     System.out.println("Invalid encoded message.");
                 }
             }
+            System.out.println("");
         }
         while(choice != 0);
-        System.out.println("Program ended.");
+        System.out.print("Program ended.");
     }
 }
