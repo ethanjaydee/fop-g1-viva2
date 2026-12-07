@@ -15,10 +15,10 @@ import java.util.Scanner;
 public class Q6 {
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner in = new Scanner(System.in);
 
         System.out.print("Enter encoded route: ");
-        String encoded = sc.next();
+        String encoded = in.next();
 
         String expanded = expandRoute(encoded);
         int[] res = simulateRoute(expanded);
@@ -28,7 +28,7 @@ public class Q6 {
         System.out.println("Final position: (" + res[0] + ", " + res[1] + ")");
         System.out.println("Returns to origin: " + res[2]);
 
-        sc.close();
+        in.close();
     }
 
     public static int findClosingBracket(String encoded, int openIndex) {
