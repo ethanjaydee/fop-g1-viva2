@@ -11,17 +11,36 @@ package Viva2;
 
 import java.util.Scanner;
 
+
 public class Q6 {
 
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter encoded route: ");
+        String encoded = sc.next();
+
+        String expanded = expandRoute(encoded);
+        int[] res = simulateRoute(expanded);
+
+        System.out.println("Expanded route: " + expanded);
+        System.out.println("Total movements: " + expanded.length());
+        System.out.println("Final position: (" + res[0] + ", " + res[1] + ")");
+        System.out.println("Returns to origin: " + res[2]);
+
+        sc.close();
+    }
+
     public static int findClosingBracket(String encoded, int openIndex) {
-        int depth = 0;
+        int count = 0;
+
         for (int i = openIndex; i < encoded.length(); i++) {
-            char ch = encoded.charAt(i);
-            if (ch == '[') {
-                depth++;
-            } else if (ch == ']') {
-                depth--;
-                if (depth == 0) {
+            char c = encoded.charAt(i);
+            if (c == '[') {
+                count++;
+            } else if (c == ']') {
+                count--;
+                if (count == 0) {
                     return i;
                 }
             }
@@ -30,81 +49,58 @@ public class Q6 {
     }
 
     public static String expandRoute(String encoded) {
-        String result = "";
+        String output = "";
         int i = 0;
 
         while (i < encoded.length()) {
-            char ch = encoded.charAt(i);
+            char c = encoded.charAt(i);
 
-            if (ch >= '2' && ch <= '9') {
-                int repeatCount = ch - '0';
-                int openIndex = i + 1; 
-                int closeIndex = findClosingBracket(encoded, openIndex);
+            if (c >= '2' && c <= '9') {
+                int repeat = c - '0';
+                int open = i + 1;
+                int close = findClosingBracket(encoded, open);
 
-                String inner = encoded.substring(openIndex + 1, closeIndex);
-                String expandedInner = expandRoute(inner);
+                String inside = encoded.substring(open + 1, close);
+                String expandedInside = expandRoute(inside);
 
-                for (int r = 0; r < repeatCount; r++) {
-                    result = result + expandedInner;
+                for (int j = 0; j < repeat; j++) {
+                    output += expandedInside;
                 }
-                i = closeIndex + 1;
+
+                i = close + 1;
             } else {
-                result = result + ch;
+                output += c;
                 i++;
             }
         }
 
-        return result;
+        return output;
     }
 
     public static int[] simulateRoute(String route) {
         int x = 0;
         int y = 0;
-        int returnCount = 0;
+        int returns = 0;
 
         for (int i = 0; i < route.length(); i++) {
-            char cmd = route.charAt(i);
-            switch (cmd) {
-                case 'U':
-                    y++;
-                    break;
-                case 'D':
-                    y--;
-                    break;
-                case 'L':
-                    x--;
-                    break;
-                case 'R':
-                    x++;
-                    break;
-                default:
-                    break;
+            char move = route.charAt(i);
+
+            if (move == 'U') {
+                y++;
+            } else if (move == 'D') {
+                y--;
+            } else if (move == 'L') {
+                x--;
+            } else if (move == 'R') {
+                x++;
             }
+
             if (x == 0 && y == 0) {
-                returnCount++;
+                returns++;
             }
         }
 
-        return new int[] {x, y, returnCount};
+        int[] result = {x, y, returns};
+        return result;
     }
-
-    public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
-
-        System.out.print("Enter encoded route: ");
-        String encoded = in.next();
-
-        String expanded = expandRoute(encoded);
-        int[] stats = simulateRoute(expanded);
-
-        System.out.println();
-        System.out.println("Expanded route: " + expanded);
-        System.out.println("Total movements: " + expanded.length());
-        System.out.println("Final position: (" + stats[0] + ", " + stats[1] + ")");
-        System.out.println("Returns to origin: " + stats[2]);
-
-        in.close();
-    }
-
-    
 }
