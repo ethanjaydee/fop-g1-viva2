@@ -34,6 +34,9 @@ public class Q2 {
         if (message == null) {
             return false;
         }
+        if (message.length() < 1 || message.length() > 99) {
+            return false;
+        }
 
         int i = 0;
         while (i < message.length()) {
